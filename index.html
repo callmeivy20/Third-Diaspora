@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Third Diaspora: South Asian Englishes</title>
+<meta name="description" content="An interactive, lotus-themed learning guide to English in India, Pakistan and Bangladesh. Read a short history, listen to spoken examples of South Asian English and code-mixing such as Hinglish, Urdish and Banglish, then take a short quiz. Works like a slideshow with Back and Next buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff4f8;--bg2:#ffe3ee;--bg3:#f9dde8;--card:rgba(255,255,255,.82);--ink:#3a1f2c;--mut:#7d5c6b;--line:#f2cddd;--lot:#e0508a;--lot2:#b8316a;--leaf:#8c1d4a;--gold:#ffd3e4;--in:#ec6fa3;--pk:#c93f78;--bd:#7a1b45;--ok:#7a1b45;--no:#e58fb0;--shadow:0 8px 24px rgba(184,49,106,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d1118;--bg2:#2a1421;--bg3:#2a0f1b;--card:rgba(48,28,40,.82);--ink:#fbe9f1;--mut:#d0a9ba;--line:#4d2d40;--lot:#f06fa2;--lot2:#ff9cc3;--leaf:#e07aa6;--in:#f58ab5;--pk:#e0609a;--bd:#c25a8a;--ok:#f58ab5;--no:#a05a78;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg1:#1d1118;--bg2:#2a1421;--bg3:#2a0f1b;--card:rgba(48,28,40,.82);--ink:#fbe9f1;--mut:#d0a9ba;--line:#4d2d40;--lot:#f06fa2;--lot2:#ff9cc3;--leaf:#e07aa6;--in:#f58ab5;--pk:#e0609a;--bd:#c25a8a;--ok:#f58ab5;--no:#a05a78;--shadow:0 8px 24px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100vh;
+background:radial-gradient(circle at 15% 8%,var(--bg2),transparent 45%),radial-gradient(circle at 90% 90%,var(--bg3),transparent 50%),var(--bg1);background-attachment:fixed}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0}
+.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg1) 80%,transparent);border-bottom:1px solid var(--line);padding:10px 14px}
+.top-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Playfair Display",Georgia,serif;font-weight:700;color:var(--lot2)}
+.chips{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.chip{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip.on{background:linear-gradient(135deg,var(--lot),var(--lot2));color:#fff;border-color:transparent}
+.prog{height:4px;background:var(--line);position:absolute;left:0;right:0;bottom:-1px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--lot));transition:width .4s}
+main{max-width:880px;margin:0 auto;padding:22px 16px 130px}
+.page{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card.in{border-left:6px solid var(--in)}.card.bd{border-left:6px solid var(--bd)}.card.pk{border-left:6px solid var(--pk)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;margin-bottom:6px}
+.tag.in{background:var(--in)}.tag.bd{background:var(--bd)}.tag.pk{background:var(--pk)}
+.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lot2);font-weight:700;margin-bottom:6px}
+.h2{font-size:clamp(1.5rem,4.5vw,2.1rem);margin-bottom:12px;color:var(--lot2)}
+.facts{margin:8px 0 0;padding-left:20px}.facts li{margin-bottom:4px}
+.cover{text-align:center;padding:10px 0 0}
+.cover h1{font-size:clamp(2rem,7vw,3.4rem);color:var(--lot2);line-height:1.1;margin:6px 0 10px}
+.cover p{max-width:560px;margin:0 auto 18px;color:var(--mut);font-size:1.05rem}
+.hero{width:min(340px,80vw);margin:0 auto;display:block}
+.pt{transform-origin:100px 124px;transform-box:view-box;animation:bloom 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:scale(1)}}
+.float{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.go{font:inherit;font-weight:700;border:0;color:#fff;padding:12px 26px;border-radius:999px;cursor:pointer;background:linear-gradient(135deg,var(--lot),var(--lot2));box-shadow:0 6px 18px rgba(224,80,138,.4);transition:.2s}
+.go:hover{transform:translateY(-2px)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--line)}
+.row .t{flex:1;min-width:210px}
+.say{font-size:1.05rem}.rom{color:var(--mut);font-size:.88rem}
+.play{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 15px;color:#fff;cursor:pointer;transition:.2s}
+.play:hover{transform:scale(1.06)}
+.in .play{background:var(--in)}.bd .play{background:var(--bd)}.pk .play{background:var(--pk)}
+mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.note{font-size:.85rem;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font:inherit;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;border-radius:14px;cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--lot)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.wrong{border-style:dashed;opacity:.85;border-color:var(--no);background:color-mix(in srgb,var(--no) 16%,var(--card))}
+.fb{margin-top:10px}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:3rem;color:var(--lot2)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg1) 85%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.nb{font:inherit;font-weight:700;border:0;padding:12px 24px;border-radius:999px;cursor:pointer;transition:.2s;min-width:104px}
+.nb.back{background:var(--card);color:var(--lot2);border:2px solid var(--lot)}
+.nb.next{background:linear-gradient(135deg,var(--lot),var(--lot2));color:#fff;box-shadow:0 6px 16px rgba(224,80,138,.35)}
+.nb:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.cnt{color:var(--mut);font-weight:700;font-size:.9rem}
+@media (max-width:520px){.chips{margin-left:0;width:100%}.chip{flex:1}.nb{min-width:88px;padding:12px 16px}}
+@media (min-width:900px){main{padding-top:34px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid3 .card{margin:0}}
+.burst{position:fixed;pointer-events:none;z-index:20;animation:rise 1.2s ease-out both}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1.1) rotate(var(--rt))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.burst{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1e3"/><stop offset=".6" stop-color="#f0679f"/><stop offset="1" stop-color="#c2336f"/></linearGradient>
+<linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6f0"/><stop offset="1" stop-color="#f58bb5"/></linearGradient>
+</defs></svg>
+<header class="top"><div class="top-in">
+<div class="brand" id="mini"></div>
+<nav class="chips" id="chips"></nav></div><div class="prog"><i id="pb"></i></div></header>
+<main id="main"></main>
+<div class="bar"><div class="bar-in">
+<button class="nb back" id="back">← Back</button>
+<span class="cnt" id="cnt"></span>
+<button class="nb next" id="next">Next →</button></div></div>
+
+<script>
+function lotus(cls,anim){
+var a=[-72,-48,-24,0,24,48,72],h='<svg class="'+cls+'" viewBox="0 0 200 160" role="img" aria-label="Lotus flower"><ellipse cx="100" cy="141" rx="88" ry="13" fill="#2f8f6b" opacity=".5"/><ellipse cx="58" cy="140" rx="42" ry="10" fill="#3aa57a" opacity=".9"/><ellipse cx="146" cy="142" rx="36" ry="9" fill="#278a62" opacity=".9"/>';
+function p(r,f,d,s){return '<g transform="rotate('+r+' 100 124)"><path class="'+(anim?'pt':'')+'" style="animation-delay:'+d+'s" d="M100 124 C68 96 66 48 100 16 C134 48 132 96 100 124Z" fill="url(#'+f+')" stroke="#c2336f" stroke-opacity=".25" transform="scale('+s+')" transform-origin="100 124"/></g>'}
+[-72,72,-48,48].forEach(function(r,i){h+=p(r,'pg2',i*.12,.92)});
+[-24,24,0].forEach(function(r,i){h+=p(r,'pg',.5+i*.12,1)});
+h+='<circle cx="100" cy="112" r="7" fill="#ffffff" stroke="#e0508a" stroke-opacity=".5"/></svg>';return h}
+document.getElementById("mini").innerHTML=lotus("",false).replace('<svg class=""','<svg width="34" height="28" ')+'<span>Third Diaspora</span>';
+
+var C={in:{n:"India",v:["en-IN"],mix:"Hinglish"},pk:{n:"Pakistan",v:["en-PK","en-IN","en-GB"],mix:"Urdish"},bd:{n:"Bangladesh",v:["en-BD","en-IN","en-GB"],mix:"Banglish"}};
+var D={eng:{
+in:[["Please do the needful and revert back at the earliest.","Please do what is needed and reply as soon as possible.","needful"],
+["What is your good name?","What is your name? (a polite Indian English form)","good name"],
+["I will prepone the meeting to Monday.","I will bring the meeting forward to Monday.","prepone"],
+["He is having two cars, isn’t it?","He has two cars, right? (“isn’t it?” works as an all-purpose tag)","isn’t it"],
+["My cousin brother is staying in Bangalore.","My male cousin lives in Bangalore.","cousin brother"],
+["That movie was just timepass.","That movie was just a way to pass the time.","timepass"]],
+pk:[["Kindly do the needful and send the challan by tomorrow.","Please send the payment slip by tomorrow. (challan = form or payment slip)","challan"],
+["The chowkidar is standing at the gate.","The guard is standing at the gate.","chowkidar"],
+["She wore a beautiful dupatta at the wedding.","She wore a beautiful scarf at the wedding. (dupatta = scarf)","dupatta"],
+["We are going to the bazaar to buy vegetables.","We are going to the market to buy vegetables.","bazaar"],
+["I am telling you, this traffic is too much.","Seriously, the traffic is awful.","I am telling you"],
+["Please have some chai before you leave.","Please have some tea before you leave.","chai"]],
+bd:[["Come to my house for adda this evening.","Come to my house this evening for a relaxed chat. (adda)","adda"],
+["I am going to the para tea stall with my friends.","I am going to the neighborhood tea stall with friends. (para = neighborhood)","para"],
+["He is my cousin brother, studying in Dhaka.","He is my cousin and studies in Dhaka.","cousin brother"],
+["The load shedding is happening again today.","The power cuts are happening again today.","load shedding"],
+["Our team played very good yesterday.","Our team played really well yesterday.","very good"],
+["Please take a rickshaw from the main road.","Please take a rickshaw from the main road.","rickshaw"]]},
+mix:{
+in:[["Kal meeting hai, don’t be late yaar.","Tomorrow there’s a meeting, don’t be late, buddy.","yaar"],
+["Mera phone battery low hai, can you charge it?","My phone battery is low, can you charge it?","battery low"],
+["Yeh project bahut tough hai, but we will manage.","This project is really tough, but we will manage.","tough"],
+["Chalo, let’s grab some chai.","Come on, let’s grab some tea.","Chalo"],
+["Mujhe lagta hai, this plan will work.","I feel like this plan will work.","Mujhe lagta hai"]],
+pk:[["Mujhe ek coffee chahiye, please jaldi karo.","I want a coffee, please hurry up.","jaldi"],
+["Aaj ka exam bohat mushkil tha, honestly.","Today’s exam was very hard, honestly.","mushkil"],
+["Yaar, traffic itna zyada hai, I will be late.","Buddy, there’s so much traffic, I will be late.","zyada"],
+["Chalo, lunch karte hain.","Come on, let’s have lunch.","karte hain"],
+["Meri presentation ready hai, but I am nervous.","My presentation is ready, but I am nervous.","ready hai"]],
+bd:[["Ami ekta presentation dibo tomorrow.","I will give a presentation tomorrow.","Ami"],
+["Tumi ki free achho, let’s go out?","Are you free? Let’s go out.","achho"],
+["Class ta boring chilo, honestly.","The class was boring, honestly.","chilo"],
+["Bhai, ei assignment ta submit korte hobe by tonight.","Bro, this assignment has to be submitted by tonight.","Bhai"],
+["Amar phone e network nai, call korte parchi na.","There’s no network on my phone, I can’t make calls.","nai"]]}};
+var rate=.9,voices=[],note="Press ▶ to listen. Voices are generated by your device’s text-to-speech.";
+function loadV(){try{voices=speechSynthesis.getVoices()}catch(e){voices=[]}}
+if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function pick(pr){for(var i=0;i<pr.length;i++){var v=voices.filter(function(x){return x.lang.replace("_","-").toLowerCase()===pr[i].toLowerCase()})[0];if(v)return v}
+return voices.filter(function(x){return x.lang.toLowerCase().indexOf("en")===0})[0]}
+function say(m,k,i){
+var nt=document.getElementById("vnote");
+if(!("speechSynthesis" in window)){nt.textContent="This browser does not support speech. Try Chrome, Edge or Safari.";return}
+speechSynthesis.cancel();
+var c=C[k],v=pick(c.v),u=new SpeechSynthesisUtterance(D[m][k][i][0]);
+u.lang=v?v.lang:c.v[0];if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u);
+var exact=v&&v.lang.replace("_","-")===c.v[0];
+nt.textContent=v?"Voice: "+v.name+" ("+v.lang+")"+(exact?"":". Your device has no dedicated "+c.n+" voice, so this accent is only an approximation."):"No English voice found on your device."}
+function hl(t,w){return t.replace(w,function(m){return"<mark>"+m+"</mark>"})}
+function listen(m){
+var h='<div class="kicker">Listen</div><h2 class="h2">'+(m==="eng"?"Accents & vocabulary":"Code-mixing in the wild")+'</h2><div class="tools"><button class="chip" id="spd" onclick="rate=rate===.9?.6:.9;this.textContent=\'Speed: \'+(rate===.9?\'normal\':\'slow\')">Speed: '+(rate===.9?"normal":"slow")+'</button></div>';
+["in","pk","bd"].forEach(function(k){
+h+='<div class="card '+k+'"><span class="tag '+k+'">'+C[k].n+'</span><h3>'+(m==="eng"?C[k].n+" English":"Code-mixing: "+C[k].mix)+'</h3>';
+D[m][k].forEach(function(it,i){h+='<div class="row"><div class="t"><div class="say">'+hl(it[0],it[2])+'</div><div class="rom">'+it[1]+'</div></div><button class="play" aria-label="Play sentence" onclick="say(\''+m+'\',\''+k+'\','+i+')">▶ Play</button></div>'});
+h+='</div>'});
+return h+'<div class="note" id="vnote">'+note+'</div>'}
+
+var Q=[
+{q:"Why is English used so widely in India, Pakistan and Bangladesh?",o:["Because of British colonial rule and education","Because the three countries come from America","Because local languages have died out"],a:0,e:"English arrived through colonial administration and schooling, and stayed after independence."},
+{q:"“Hinglish” is a mix of English and…",o:["Bengali","Hindi","Urdu only"],a:1,e:"Hinglish = Hindi + English."},
+{q:"What does “prepone” mean in Indian English?",o:["To postpone an event","To bring an event forward","To cancel an event"],a:1,e:"Prepone is the opposite of postpone: to move something earlier."},
+{q:"“Kal meeting hai, don’t be late yaar” is an example of…",o:["Code-mixing","Standard English only","A word-for-word translation"],a:0,e:"Two languages blend inside one sentence, which is code-mixing."},
+{q:"“Chowkidar”, common in Pakistani and Indian English, means…",o:["Guard","Merchant","Driver"],a:0,e:"A chowkidar is a guard or watchman."},
+{q:"In “Ami ekta presentation dibo tomorrow”, what does “Ami” mean?",o:["You","He or she","I"],a:2,e:"Ami means “I” in Bengali. This is an example of Banglish."},
+{q:"In Kachru’s model, English in India is often placed in the…",o:["Inner Circle","Outer Circle","Expanding Circle"],a:1,e:"Outer Circle: former colonies using English with an institutional role."}];
+var ans=[],score=function(){return ans.filter(function(a,i){return a===Q[i].a}).length};
+
+function qpage(n){var q=Q[n],a=ans[n],h='<div class="kicker">Quiz · Question '+(n+1)+' of '+Q.length+'</div><div class="card"><h3>'+q.q+'</h3>';
+q.o.forEach(function(o,i){var c="opt";if(a!==undefined){if(i===q.a)c+=" right";else if(i===a)c+=" wrong"}
+h+='<button class="'+c+'" onclick="pickAns('+n+','+i+')">'+o+'</button>'});
+h+='<div class="fb" id="fb">'+(a!==undefined?fb(n):"")+'</div></div>';return h}
+function fb(n){return (ans[n]===Q[n].a?"✅ Correct! ":"❌ Not quite. ")+Q[n].e}
+function pickAns(n,i){if(ans[n]!==undefined)return;ans[n]=i;show(false)}
+
+var P=[
+{s:0,r:function(){return '<div class="cover">'+lotus("hero float",true)+'<div class="kicker" style="margin-top:8px">India · Pakistan · Bangladesh</div><h1>Third Diaspora</h1><p>Exploring South Asian Englishes: the history of English in the region, its accents, and the way people blend it with their own languages. Read, listen, then test yourself.</p><button class="go" onclick="go(1)">Start exploring →</button></div>'}},
+{s:1,r:function(){return '<div class="kicker">History</div><h2 class="h2">How English came to South Asia</h2><div class="card"><p style="margin:0">English arrived in South Asia through British colonial rule and the education system built from the 19th century onward. After independence the language did not leave: it was absorbed, reshaped by local languages, and became a variety of its own. In Kachru’s model, varieties like this are often called the <b>Outer Circle</b>: English used in former colonies as a second language with an official or institutional role.</p></div><div class="note">These features are general tendencies, and many are shared across all three countries. Speakers also vary a lot by region and education.</div>'}},
+{s:1,r:function(){return '<div class="kicker">History · India</div><div class="card in"><span class="tag in">India</span><h3>Indian English</h3><ul class="facts"><li>English serves as an associate official language alongside Hindi at the national level, and is widely used in courts, business and universities.</li><li>Typical traits: retroflex <i>t</i> and <i>d</i> sounds, a fairly even rhythm, and vocabulary such as <i>prepone</i> and <i>timepass</i>.</li><li>Its blend with Hindi is known as <b>Hinglish</b>.</li></ul></div>'}},
+{s:1,r:function(){return '<div class="kicker">History · Pakistan</div><div class="card pk"><span class="tag pk">Pakistan</span><h3>Pakistani English</h3><ul class="facts"><li>Urdu is the national language, while English is used in government, law and higher education.</li><li>Many Urdu loanwords enter English, such as <i>chowkidar</i>, <i>challan</i> and <i>dupatta</i>.</li><li>The everyday mix of Urdu and English is often called <b>Urdish</b>.</li></ul></div>'}},
+{s:1,r:function(){return '<div class="kicker">History · Bangladesh</div><div class="card bd"><span class="tag bd">Bangladesh</span><h3>Bangladeshi English</h3><ul class="facts"><li>Bengali is the national language, while English is taught in schools and matters in higher education, business and media.</li><li>Younger speakers often slip English words into Bengali sentences, known as <b>Banglish</b>.</li><li>Bengali words like <i>adda</i> (a relaxed chat) and <i>para</i> (neighborhood) appear in local English.</li></ul></div>'}},
+{s:1,r:function(){return '<div class="kicker">History · Key idea</div><div class="card"><h3>Code-switching vs code-mixing</h3><p style="margin:0"><b>Code-switching</b> means changing language between sentences or situations. <b>Code-mixing</b> means blending two languages inside a single sentence, like “Kal meeting hai, don’t be late yaar.” Both are natural, not a sign of a “broken” language: speakers use them for efficiency, style and identity.</p></div>'}},
+{s:2,r:function(){return listen("eng")}},
+{s:2,r:function(){return listen("mix")}}];
+Q.forEach(function(_,n){P.push({s:3,q:n,r:function(){return qpage(n)}})});
+P.push({s:3,r:function(){var s=score();return '<div class="cover">'+lotus("hero float",true)+'<div class="kicker" style="margin-top:8px">Quiz complete · Your score '+s+' / '+Q.length+'</div><h1>Thank you for visiting the Third Diaspora stand</h1><p>Happy exploring the world!</p></div><div class="card"><h3>Think about it</h3><p>When do you mix languages inside one sentence, and why? Is there a word that feels “just right” in one language but not in another?</p><button class="go" onclick="ans=[];go(8)">Retake the quiz</button></div>'}});
+
+var cur=0,SEC=[["Intro",0],["History",1],["Listen",6],["Quiz",8]];
+function go(i){cur=Math.max(0,Math.min(P.length-1,i));show(true)}
+function show(scroll){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+var p=P[cur],m=document.getElementById("main");
+m.innerHTML='<div class="page">'+p.r()+'</div>';
+if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("pb").style.width=((cur+1)/P.length*100)+"%";
+document.getElementById("cnt").textContent=(cur+1)+" / "+P.length;
+document.getElementById("back").disabled=cur===0;
+var nx=document.getElementById("next");
+nx.disabled=cur===P.length-1||(p.q!==undefined&&ans[p.q]===undefined);
+nx.textContent=cur===0?"Start →":"Next →";
+var ch="";SEC.forEach(function(s,i){if(i)ch+='<button class="chip'+(p.s===i?" on":"")+'" onclick="go('+s[1]+')">'+s[0]+'</button>'});
+document.getElementById("chips").innerHTML=ch}
+function burst(x,y){var d=document.createElement("div");d.className="burst";
+d.style.left=(x-26)+"px";d.style.top=(y-30)+"px";d.style.setProperty("--dx",(Math.random()*60-30)+"px");d.style.setProperty("--rt",(Math.random()*40-20)+"deg");
+d.innerHTML=lotus("",false).replace('<svg class=""','<svg width="52" height="42" ');
+document.body.appendChild(d);setTimeout(function(){d.remove()},1500)}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;
+var x=e.clientX,y=e.clientY;if(!x&&!y){var r=b.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}burst(x,y)},true);
+document.getElementById("back").onclick=function(){go(cur-1)};
+document.getElementById("next").onclick=function(){go(cur+1)};
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight"&&!document.getElementById("next").disabled)go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+show(false);
+</script>
+</body>
+</html> 
